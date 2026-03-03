@@ -2,7 +2,7 @@
 
 ## Required Links
 - Live preview link (Netlify / Vercel / GitHub Pages): `PASTE_LIVE_PREVIEW_URL_HERE`
-- GitHub repo link (preferred): `PASTE_GITHUB_REPO_URL_HERE`
+- GitHub repo link (preferred): https://rahulkkpersonal.github.io/Interview-taskuz/
 
 ## Short Note (Project Summary)
 
