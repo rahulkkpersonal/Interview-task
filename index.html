@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ImageFoundry | High-End CGI &amp; Architectural Visualization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Open+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2A6F7F",
+                        ink: "#111111",
+                        paper: "#FFFFFF",
+                        surface: "#F2F2F2",
+                        muted: "#5F6368",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#F2F2F2"
+                    },
+                    fontFamily: {
+                        display: ["Anton", "sans-serif"],
+                        sans: ["Open Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    }
+                }
+            }
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: "Open Sans", sans-serif;
+                line-height: 1.62;
+                color: #111111;
+                background-color: #FFFFFF;
+            }
+            h1, h2, h3, h4 {
+                font-family: "Anton", sans-serif;
+                letter-spacing: 0.015em;
+                line-height: 1.08;
+                text-transform: uppercase;
+                color: #111111;
+            }
+            p {
+                font-family: "Open Sans", sans-serif;
+                line-height: 1.68;
+            }
+        }
+        .title-display {
+            font-family: "Anton", sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.015em;
+            line-height: 1.05;
+        }
+        .body-copy {
+            font-family: "Open Sans", sans-serif;
+            font-weight: 400;
+            color: #5F6368;
+            line-height: 1.68;
+        }
+        .title-outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #111111;
+            text-shadow:
+                1px 0 0 #111111,
+                -1px 0 0 #111111,
+                0 1px 0 #111111,
+                0 -1px 0 #111111;
+        }
+        .title-outline-light {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #FFFFFF;
+            text-shadow:
+                1px 0 0 #FFFFFF,
+                -1px 0 0 #FFFFFF,
+                0 1px 0 #FFFFFF,
+                0 -1px 0 #FFFFFF;
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .staggered-item:nth-child(even) { margin-top: 4rem; }
+    </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 opacity-100 pointer-events-auto translate-y-0" id="default-top-header">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="h-20 flex items-center justify-between">
+<a class="flex items-center gap-3 text-white" href="#">
+<div class="h-10 w-10 rounded-sm border border-white/30 bg-white/10 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-[1.65rem] leading-none">architecture</span>
+</div>
+<div class="leading-tight">
+<p class="text-sm sm:text-base font-extrabold uppercase tracking-[0.18em]">Image Foundry</p>
+<p class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/70">Persuasive CGI</p>
+</div>
+</a>
+<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" data-menu-toggle id="menu-toggle-default" type="button">
+<span class="sr-only">Open menu</span>
+<span class="relative block w-7 h-5">
+<span class="absolute left-0 top-0 h-0.5 w-full bg-current"></span>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 w-full bg-current"></span>
+<span class="absolute left-0 bottom-0 h-0.5 w-full bg-current"></span>
+</span>
+</button>
+</div>
+</div>
+</header>
+<header class="fixed right-4 top-4 z-[55] opacity-0 pointer-events-none -translate-y-3 transition-all duration-300 sm:right-8 sm:top-6" id="scroll-sticky-menu">
+<div class="w-[82vw] max-w-[300px] sm:max-w-[300px]">
+<div class="h-[62px] bg-black text-white px-5 sm:px-6 shadow-2xl flex items-center justify-between">
+<a class="text-xl sm:text-xl font-extrabold tracking-tight whitespace-nowrap" href="tel:01613021580">0161 302 1580</a>
+<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" data-menu-toggle id="menu-toggle-sticky" type="button">
+<span class="sr-only">Open menu</span>
+<span class="relative block w-8 h-5">
+<span class="absolute left-0 top-0 h-0.5 w-full bg-current"></span>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 w-full bg-current"></span>
+<span class="absolute left-0 bottom-0 h-0.5 w-full bg-current"></span>
+</span>
+</button>
+</div>
+<a class="mt-3 block h-[62px] bg-[#e5e5e5] text-black px-6 flex items-center text-3xl sm:text-2xl font-extrabold uppercase tracking-tight shadow-xl hover:bg-white transition-colors" href="#contact">CONTACT US</a>
+</div>
+</header>
+<div class="fixed inset-0 z-[60] bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300" id="menu-backdrop"></div>
+<aside aria-hidden="true" class="fixed right-0 top-0 z-[70] h-full w-[84vw] max-w-[420px] translate-x-full bg-black text-white transition-transform duration-300 ease-out" id="site-offcanvas">
+<div class="flex h-full flex-col px-6 py-8 sm:px-8">
+<div class="mb-12 flex justify-end">
+<button aria-label="Close menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" id="menu-close" type="button">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+</div>
+<nav aria-label="Offcanvas menu" class="flex flex-1 flex-col gap-3">
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#about">ABOUT</a>
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#services">YOUR INDUSTRY</a>
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#portfolio">CASE STUDIES</a>
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#faq">INSIGHTS</a>
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#process">OUR PROCESS</a>
+<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#contact">CONTACT US</a>
+</nav>
+<p class="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">Privacy policy</p>
+</div>
+</aside>
+<main>
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/45 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Photorealistic architectural render of a modern luxury villa at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1GdBFqQJGcEdX92sjOmMAnGUATLuv7SJQpRzsTI8_rXM4XyqTdOy-mU1OsH0dK8X8fx9u1SNZfP61SZvzi_wyKq9hT0KHxho3U7H3TfTg-zrWBx44geUMwoCuNCAeO7UlrhVOnPkGpfWfJVFyPXMlXx1yk8ZX7SeGFhoMPHj-yGCOqeKd715c1zOret8K84_YgmYAfC4h7cg7BTHzWjO2xFVtIQezdn_XmG89sdgJ2Tq2D2TmqLCn2fZyptEZY7lJFSTzVVRGplsB"/>
+</div>
+<div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    Trusted by top UK Developers
+                </div>
+<h1 class="title-display text-5xl md:text-7xl text-white leading-[1.1] mb-6 tracking-tight">
+                    Sell Properties Faster. <span class="title-outline-light">CGI</span> That Drives ROI.
+                </h1>
+<p class="text-xl text-white/85 mb-10 leading-relaxed max-w-2xl">
+                    High-end architectural visualization for developers who can't afford to wait. Transform blueprints into buyer-ready assets in days, not weeks.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-lg font-bold transition-all flex items-center justify-center gap-2">
+                        Start Your Quote <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-lg text-lg font-bold transition-all">
+                        View Recent Work
+                    </button>
+</div>
+<div class="mt-12 grid grid-cols-3 gap-8 border-t border-white/10 pt-8">
+<div>
+<p class="text-primary text-3xl font-bold">40%</p>
+<p class="text-white/70 text-sm">Faster Sales Cycle</p>
+</div>
+<div>
+<p class="text-primary text-3xl font-bold">15x</p>
+<p class="text-white/70 text-sm">Average Project ROI</p>
+</div>
+<div>
+<p class="text-primary text-3xl font-bold">100%</p>
+<p class="text-white/70 text-sm">UK Based Team</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-light border-y border-ink/15" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-extrabold mb-4 uppercase tracking-tighter">Bridging the Marketing Gap</h2>
+<p class="text-muted max-w-2xl mx-auto">Don't let construction timelines slow down your sales. Our CGI solves the three biggest headaches for property developers.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="p-8 rounded-xl bg-surface border border-ink/15">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">speed</span>
+<h3 class="text-xl font-bold mb-3">Speed to Market</h3>
+<p class="text-muted leading-relaxed">Stop waiting for the build. Launch your marketing campaign months earlier and secure off-plan deposits.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface border border-ink/15">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">verified</span>
+<h3 class="text-xl font-bold mb-3">Unmatched Realism</h3>
+<p class="text-muted leading-relaxed">Poor CGI kills buyer trust. Our renders are indistinguishable from photography, building instant confidence.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface border border-ink/15">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">currency_pound</span>
+<h3 class="text-xl font-bold mb-3">Proven ROI</h3>
+<p class="text-muted leading-relaxed">High-quality visuals directly correlate to higher asking prices and lower marketing costs per lead.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-0 overflow-hidden" id="services">
+<div class="relative min-h-screen flex items-center group">
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover brightness-50 group-hover:scale-105 transition-transform duration-1000" data-alt="Exterior CGI render of a contemporary apartment complex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy_2bkO4jJHzcHPP80X3yBSshpHvwrmxdZbuNDdo_J6zoSbcR0GQ60pMqJINA2mnQyLgGEC5Tm5-yYXfAYiQh55vGw5NTtV_YoNVGdclwvAEMJ9Co_PxlQosbXfqiwSjAGVE7e-kC6l7k45BWaJ79xidXBp-dtwfMZFwWStZL-aX84RycADq2poVZuRewpYeZ7A1zdXc5ziWAffZeHO_EAdg_1zbf5Yc046tfYpaiuAyTlyllh_yoOTqEzdXcCZ5IN81y0mO3ocnTf"/>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+<div class="max-w-xl">
+<h2 class="title-display text-7xl md:text-8xl text-white mb-4 uppercase leading-none tracking-tighter">Exterior<br/><span class="title-outline-light">Renders</span></h2>
+<p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Impactful hero shots of your development, perfect for brochures and hoarding.</p>
+<button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
+                        Explore Exteriors <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-10 right-10 text-white/20 text-9xl font-black pointer-events-none hidden lg:block">01</div>
+</div>
+<div class="relative min-h-screen flex items-center group">
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover brightness-50 group-hover:scale-105 transition-transform duration-1000" data-alt="Interior CGI render of a luxury minimalist living room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJzTDhf_lWJ8sI2O3w5FyLcfylDe5Aq5YYz0O1AP0SJY0a3Ow_WTdnwySVLzaJphjAFkq7l_Peo-VCOSItuGBUBfn7HHARWVDPOwjcwWEstVCyzb6D8p1jNQX84JznlVE5iQ_42sCccMjqG7ySctEJkpRaXDeQZQShyHpwEhM9zXUoirwhl5UT3thAXxT9WzhORtRm3yDSmYbbZBE9G5Lb3mB-tQ3W8ctroN0heta1shRG8KnCZ9mSsj1dAA1qM8v2OP43gz4pykwE"/>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-right flex justify-end">
+<div class="max-w-xl">
+<h2 class="title-display text-7xl md:text-8xl text-white mb-4 uppercase leading-none tracking-tighter">Interior<br/><span class="title-outline-light">Lifestyle</span></h2>
+<p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Emotive lighting and meticulous styling to showcase a lifestyle, not just a room.</p>
+<div class="flex justify-end">
+<button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
+                            View Interiors <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 left-10 text-white/20 text-9xl font-black pointer-events-none hidden lg:block">02</div>
+</div>
+<div class="relative min-h-screen flex items-center group">
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover brightness-50 group-hover:scale-105 transition-transform duration-1000" data-alt="3D floorplan showing spatial layout of an apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRmdkslRmJpHFxvfIxjIPlP2pYbyRRa1zaHeVfKLN7drTXN2OMHDJ6UQvY5EjKxKZGfEgjl5OD_g6x3jfyeOyQ-bVdzLoaGhCVHQIJd_gqS6pGt_zllNo_YpXZW7RdPAa6sDg8hypVBdGtgCOfrlK9dUjeQuHMINhb7YtxwiHjfmcPDOxQvKjg1bv_fs9ounZYJ1ZsC9UMBbAO4bSkmP0gz5-hNA6wKtOaofdBvM1Xeg1WWlPaird3bMk7yeF6r0zzADGJc7MQqUQF"/>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+<div class="max-w-xl">
+<h2 class="title-display text-7xl md:text-8xl text-white mb-4 uppercase leading-none tracking-tighter">3D<br/><span class="title-outline-light">Floorplans</span></h2>
+<p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Help buyers understand flow and space with dimensionally accurate 3D views.</p>
+<button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
+                        Visualize Space <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-10 right-10 text-white/20 text-9xl font-black pointer-events-none hidden lg:block">03</div>
+</div>
+</section>
+<section class="py-24 bg-surface" id="process">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20">
+<h2 class="text-3xl md:text-4xl font-extrabold mb-4 uppercase tracking-tighter">How We Work</h2>
+<p class="text-muted">A streamlined process designed for time-poor developers.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<div class="hidden md:block absolute top-10 left-[15%] right-[15%] h-0.5 bg-ink/15 -z-10"></div>
+<div class="text-center">
+<div class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/30 text-2xl font-bold">1</div>
+<h3 class="text-xl font-bold mb-3">Blueprint Sync</h3>
+<p class="text-muted">Send us your architectural drawings, site plans, and material schedules.</p>
+</div>
+<div class="text-center">
+<div class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/30 text-2xl font-bold">2</div>
+<h3 class="text-xl font-bold mb-3">The "Gray-Box" Phase</h3>
+<p class="text-muted">Review the camera angles and geometry before we add lighting and textures.</p>
+</div>
+<div class="text-center">
+<div class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/30 text-2xl font-bold">3</div>
+<h3 class="text-xl font-bold mb-3">Final Delivery</h3>
+<p class="text-muted">Receive 4K, high-resolution renders ready for all your marketing channels.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface text-ink" id="portfolio">
+<div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div>
+<span class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-2 block">Our Portfolio</span>
+<h2 class="title-display text-5xl md:text-7xl uppercase tracking-tighter">Curated <span class="title-outline">Projects</span></h2>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="p-4 rounded-full border border-ink/20 hover:border-primary transition-all">
+<span class="material-symbols-outlined">west</span>
+</button>
+<button class="p-4 rounded-full border border-ink/20 hover:border-primary transition-all">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+<div class="space-y-6 lg:space-y-10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+<div class="md:col-span-8 group relative overflow-hidden aspect-[4/3] md:aspect-auto md:h-[540px] lg:h-[620px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="CGI of a massive glass commercial skyscraper in London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsEXV8XGBq-PD5P8GjKUhN0AnxZbt9gajTKTLKIJSo1XUn7Yd_IyTzxEx4ucRDP3x0wsjBGgofYhPYJ2oOj9RsfzKazLR1GLBLGqs93EtICGXgrRI9jxDH6Iqe5c-dyM8JXUXBeSStcvPlsZoiuT88WdLxBkn5vekcrhd1bXJIOk17bO5wVP5AlmiVso9qB2Eixb07vw7v5gFhrLrm_argloK2DiNEbXlzcOeC67FLuihghXTsCAEbcVVYk142pS_evdw4a9STLuo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<h4 class="text-2xl font-bold text-white">London Commercial Icon</h4>
+</div>
+</div>
+<div class="md:col-span-4 grid grid-cols-1 md:grid-rows-2 gap-6 lg:gap-10 md:h-[540px] lg:h-[620px]">
+<div class="group relative overflow-hidden aspect-[4/3] md:aspect-auto md:h-full">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up CGI of modern brick texture on luxury townhouses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRgplB6zkVU6MFOyLr4cFR3d0Bj4qQiH_9SgaDko39C4uhsrAB9fIkAvL2Zl2SMjdwkMAYPXAHjzID8d2ero02KMo4pI3bgKV0khg6TLRWt6EuCC-52lyGBvET0T20m6BpKC18tThNZvou3CAeybqSsuYlNn35Z9WUcL_SnqUdpDk0xHkVM4V11hqhDwJ0b_5AtUvTn8FGJ0auQhgLY1c1WnVQxKfLwj2wR7ElbqnPFtfBtKVxyIk43vnu62ax4xOylJXttXmtugT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+<h4 class="text-xl font-bold text-white">Textural Detailing</h4>
+</div>
+</div>
+<div class="group relative overflow-hidden aspect-[4/3] md:aspect-auto md:h-full">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Interior CGI of a sunlit open plan kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEv0L__MCY1VP8psgWCdzfBTDAlFYY76U2y2GkzOKk1-KQ0_UzNF3twrbgZyAdHgx5vwoXtu4khLsZXogKiuFCAoQ3lDJro4YYS2q_A43rsfdQISR0cRwQf75uQqt1j6TtqseUIjz2mflne16WQ3gDgFfSuu4eVZOmdipELHA7jWO59idQKOm_TbYOjT1KttS1SbjjN0pj3BTlflheJbVNp3VTaC0nZJP3Dt_aE3gXcrh52ofrKWwMOpmew-cMfnIOQLUaT4OlsFkr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+<h4 class="text-xl font-bold text-white">Culinary Haven</h4>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10">
+<div class="md:col-span-12 group relative overflow-hidden aspect-[16/9] md:aspect-[21/9]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Aerial CGI masterplan of a suburban development" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMy6Tm_j2EWc88TGoksuRybMPrEdMbO4H06gk181GyEyzQEVQMFZlX1LeMmkK0UoyVQs5rvnI0EVqcdxNhBQzsHNhOtse2-H8OPcLfka75Tn3U3nfzX90jd9WfbmwEmE7rA9m2sP6fyIPurDkKxqMOXShpjfnIgENjfA7P70TgRTCkKbEBenxTByRB3Oahv7l0Pc6-jMQb9unq4VN4aWtlxGQCEZ6mOo7xhzY1fHEjXgdIFhnkhbQ7R9ipMdlzDCPCUDE-eejn51Ac"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<h4 class="text-2xl font-bold text-white">Masterplan Strategy</h4>
+</div>
+</div>
+<div class="md:col-span-6 group relative overflow-hidden aspect-[4/3] md:aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="CGI render of a pool area in a high-end estate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZtjwqlh43aHr7ksp_RLAOshQNR_f6XawS9_GN_rVMdK_UJwKAZ7kHAtAYpxQNyEXWkv4gwypBmKDXcmlZDqa78NQO2LW5rFHzGVHUbvB-wl5-w0ByFzAFA9In7vztWTqXF9BCHY6KsHUCaSwkwJoaMq5c7o2-9fICfHMQZzCVTJzz61UCPdFJgspVitQhHRqDN6yfwpA0SvBhSdkel-5RYJLlbiLFDGF6KowzCzbvkCVYTTUT82jRi8POFmJSQkvrBMxDoK3HP1Qo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+<h4 class="text-2xl font-bold text-white">Luxury Estate Pool</h4>
+</div>
+</div>
+<div class="md:col-span-6 group relative overflow-hidden aspect-[4/3] md:aspect-square">
+<div class="w-full h-full bg-primary/10 flex items-center justify-center p-12 border border-primary/20">
+<div class="text-center">
+<p class="text-primary text-lg font-bold mb-4 uppercase tracking-widest">More Projects</p>
+<h3 class="text-4xl font-black mb-8">Ready to see more?</h3>
+<button class="bg-primary text-white px-10 py-4 rounded-lg font-bold hover:bg-white hover:text-primary transition-all">
+                                Download Portfolio PDF
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-4xl font-extrabold mb-6 leading-tight uppercase tracking-tighter">What Real Estate Leaders Say</h2>
+<div class="flex gap-1 text-primary mb-8">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<blockquote class="text-2xl font-medium mb-8 italic">
+                        "ImageFoundry's renders were so realistic that our potential buyers thought the site was already finished. We sold out 70% of the project off-plan within the first month."
+                    </blockquote>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface overflow-hidden">
+<img data-alt="Portrait of a property developer executive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtUqHu-GT9A6Ero8_AIt84-ivAcfg0C2b0T-OlHoGxMwSYVRg9nVjdLMX6H_DM1UoRGmCfl68TekAEmDjlCJASQEa2aG84ZXBrZRlMURASvvFFw_KOJOnaeomKl4vpn6AoVJgiCJhXNpD0NQsP0LdoGGlTPrN8p4NUInekxzdyzNB8YUvz984s35LTBVSEBfQQSH1ANFf7SIii9ADOVetbV27fPZLuzCQD8KX2Ks6t0mGxB6MT0mVY7R_IMk11vn-VvgzmArLKia7a"/>
+</div>
+<div>
+<p class="font-bold">David S.</p>
+<p class="text-sm text-muted">Managing Director, Vanguard Properties</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-white rounded-xl shadow-sm">
+<p class="font-bold text-3xl mb-1 text-primary">12+</p>
+<p class="text-sm text-muted">Years Industry Exp.</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm">
+<p class="font-bold text-3xl mb-1 text-primary">500+</p>
+<p class="text-sm text-muted">Completed Projects</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm">
+<p class="font-bold text-3xl mb-1 text-primary">48hr</p>
+<p class="text-sm text-muted">Average Quote Time</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm">
+<p class="font-bold text-3xl mb-1 text-primary">98%</p>
+<p class="text-sm text-muted">Client Retention</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24" id="faq">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-extrabold text-center mb-12 uppercase tracking-tighter">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<div class="p-6 rounded-xl border border-ink/15">
+<button class="flex justify-between items-center w-full text-left font-bold">
+                        How long does a standard project take?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</button>
+<p class="mt-4 text-muted">Typical turnarounds are 7-10 working days for exterior renders, depending on the complexity of the architectural files provided.</p>
+</div>
+<div class="p-6 rounded-xl border border-ink/15">
+<button class="flex justify-between items-center w-full text-left font-bold">
+                        What files do you need from me to start?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</button>
+<p class="mt-4 text-muted">We prefer DWG, Revit, or SketchUp files, along with a material specification document (PDF) and site photos if possible.</p>
+</div>
+<div class="p-6 rounded-xl border border-ink/15">
+<button class="flex justify-between items-center w-full text-left font-bold">
+                        Are revisions included in the price?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</button>
+<p class="mt-4 text-muted">Yes, we include two rounds of architectural revisions and unlimited material/lighting tweaks to ensure you're 100% satisfied.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="relative rounded-3xl overflow-hidden bg-primary p-12 md:p-20 text-center">
+<div class="absolute inset-0 z-0 opacity-10">
+<img class="w-full h-full object-cover" data-alt="Blueprint pattern overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiIjW7Xk1cS9Xg0xImjc-2M4bflbtbXThhnr_2LOPoPSvdTCeLYGMWGnOL6JZLrP2nFqJOEX9QAz_VqHCm5-1vDrnH2MwM4U2YeVjBJG0eLgx2Zp94fm3QcfkpMBcYUMr1KXFGUvq5U26pcZ1QxsamLj4DuExPXScxr69Mg5dh92R6COD9bAENCQ7zcVFF2QbkxV4iG_mIe5tB5e33W1GjT0bQGTNDBdWkjO9CLiAF0vAMdAx2zezHDNlsmZlpJu-zhmz1_fGZP4uu"/>
+</div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-5xl font-black text-white mb-6 uppercase tracking-tighter">Ready to sell your project off-plan?</h2>
+<p class="text-white/80 text-xl mb-10 max-w-2xl mx-auto">Get a tailored quote within 48 hours and see how we can transform your development marketing.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-10 py-4 rounded-lg text-lg font-black hover:bg-surface transition-colors">
+                            Request a Fast Quote
+                        </button>
+<button class="bg-primary/20 border border-white/30 text-white px-10 py-4 rounded-lg text-lg font-bold hover:bg-primary/30 transition-colors">
+                            Speak to an Expert
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black text-white pt-16 sm:pt-20 pb-6 border-t border-white/15" id="contact">
+<div class="max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+<div class="lg:col-span-6">
+<a class="inline-flex items-center gap-3 text-white" href="#">
+<div class="bg-white p-1 rounded-sm">
+<span class="material-symbols-outlined text-xl text-black">architecture</span>
+</div>
+<div class="leading-tight">
+<p class="text-base sm:text-lg font-extrabold uppercase tracking-[0.14em]">Image Foundry</p>
+<p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-white/75">Persuasive CGI</p>
+</div>
+</a>
+</div>
+<div class="lg:col-span-4">
+<nav class="flex flex-col gap-2 sm:gap-3" aria-label="Footer primary">
+<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#about">Who We Are</a>
+<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#faq">Insights</a>
+<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#process">Our Process</a>
+<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#contact">Contact Us</a>
+</nav>
+</div>
+<div class="lg:col-span-2 lg:justify-self-end">
+<nav class="flex flex-col gap-2 text-3xl sm:text-4xl title-display leading-[1.04]" aria-label="Footer legal">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Cookies</a>
+</nav>
+</div>
+</div>
+<div class="mt-16 sm:mt-20 border-t border-white/20 pt-7 sm:pt-9 flex flex-col sm:flex-row gap-6 sm:gap-10 sm:items-center sm:justify-between">
+<div class="flex items-center gap-8 sm:gap-12 text-2xl sm:text-4xl title-display leading-none">
+<a class="hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+<a class="title-display text-2xl sm:text-4xl leading-none hover:text-primary transition-colors" href="#" lang="en">En</a>
+</div>
+</div>
+</footer>
+
+<script>
+        (() => {
+            const defaultTopHeader = document.getElementById("default-top-header");
+            const scrollStickyMenu = document.getElementById("scroll-sticky-menu");
+            const menuToggles = document.querySelectorAll("[data-menu-toggle]");
+            const menuClose = document.getElementById("menu-close");
+            const menuBackdrop = document.getElementById("menu-backdrop");
+            const offcanvas = document.getElementById("site-offcanvas");
+            const menuLinks = document.querySelectorAll("[data-menu-link]");
+
+            if (!defaultTopHeader || !scrollStickyMenu || !menuToggles.length || !menuClose || !menuBackdrop || !offcanvas) {
+                return;
+            }
+
+            const showDefaultHeader = () => {
+                defaultTopHeader.classList.remove("opacity-0", "pointer-events-none", "-translate-y-3");
+                defaultTopHeader.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+            };
+
+            const hideDefaultHeader = () => {
+                defaultTopHeader.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+                defaultTopHeader.classList.add("opacity-0", "pointer-events-none", "-translate-y-3");
+            };
+
+            const showStickyMenu = () => {
+                scrollStickyMenu.classList.remove("opacity-0", "pointer-events-none", "-translate-y-3");
+                scrollStickyMenu.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+            };
+
+            const hideStickyMenu = () => {
+                scrollStickyMenu.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+                scrollStickyMenu.classList.add("opacity-0", "pointer-events-none", "-translate-y-3");
+            };
+
+            const syncStickyMenuVisibility = () => {
+                if (window.scrollY > 80) {
+                    hideDefaultHeader();
+                    showStickyMenu();
+                    return;
+                }
+                showDefaultHeader();
+                hideStickyMenu();
+            };
+
+            const openMenu = () => {
+                menuToggles.forEach((toggle) => {
+                    toggle.setAttribute("aria-expanded", "true");
+                });
+                offcanvas.setAttribute("aria-hidden", "false");
+                offcanvas.classList.remove("translate-x-full");
+                menuBackdrop.classList.remove("opacity-0", "pointer-events-none");
+                document.body.classList.add("overflow-hidden");
+                menuClose.focus();
+            };
+
+            const closeMenu = () => {
+                menuToggles.forEach((toggle) => {
+                    toggle.setAttribute("aria-expanded", "false");
+                });
+                offcanvas.setAttribute("aria-hidden", "true");
+                offcanvas.classList.add("translate-x-full");
+                menuBackdrop.classList.add("opacity-0", "pointer-events-none");
+                document.body.classList.remove("overflow-hidden");
+                syncStickyMenuVisibility();
+            };
+
+            menuToggles.forEach((toggle) => {
+                toggle.addEventListener("click", () => {
+                    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+                    if (isOpen) {
+                        closeMenu();
+                        return;
+                    }
+                    openMenu();
+                });
+            });
+
+            menuClose.addEventListener("click", closeMenu);
+            menuBackdrop.addEventListener("click", closeMenu);
+
+            menuLinks.forEach((link) => {
+                link.addEventListener("click", closeMenu);
+            });
+
+            document.addEventListener("keydown", (event) => {
+                const isOpen = offcanvas.getAttribute("aria-hidden") === "false";
+                if (!isOpen || event.key !== "Escape") {
+                    return;
+                }
+                closeMenu();
+                const focusTarget = window.scrollY > 80 ? document.getElementById("menu-toggle-sticky") : document.getElementById("menu-toggle-default");
+                if (focusTarget) {
+                    focusTarget.focus();
+                }
+            });
+
+            window.addEventListener("scroll", syncStickyMenuVisibility, { passive: true });
+            window.addEventListener("resize", syncStickyMenuVisibility);
+            syncStickyMenuVisibility();
+        })();
+    </script>
+</body></html>
