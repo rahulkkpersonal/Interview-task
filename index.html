@@ -4,14 +4,16 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ImageFoundry | High-End CGI &amp; Architectural Visualization</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Open+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: "#2A6F7F",
+                        primary: "#daad52",
                         ink: "#111111",
                         paper: "#FFFFFF",
                         surface: "#F2F2F2",
@@ -19,10 +21,10 @@
                         "background-light": "#FFFFFF",
                         "background-dark": "#F2F2F2"
                     },
-                    fontFamily: {
-                        display: ["Anton", "sans-serif"],
-                        sans: ["Open Sans", "sans-serif"]
-                    },
+                    // fontFamily: {
+                    //     display: ["Anton", "sans-serif"],
+                    //     sans: ["Open Sans", "sans-serif"]
+                    // },
                     borderRadius: {
                         DEFAULT: "0.125rem",
                         lg: "0.25rem",
@@ -36,72 +38,342 @@
 <style type="text/tailwindcss">
         @layer base {
             body {
-                font-family: "Open Sans", sans-serif;
+                font-family: "Barlow Condensed", sans-serif;
                 line-height: 1.62;
                 color: #111111;
                 background-color: #FFFFFF;
             }
-            h1, h2, h3, h4 {
-                font-family: "Anton", sans-serif;
-                letter-spacing: 0.015em;
-                line-height: 1.08;
+            h1, h2, h3, h4, h5, h6 {
+                font-family: "Barlow Condensed", sans-serif;
+                font-weight: 700;
+                letter-spacing: 0.01em;
+                line-height: 1.02;
                 text-transform: uppercase;
                 color: #111111;
             }
+            h1 span, h2 span, h3 span, h4 span, h5 span, h6 span {
+                -webkit-text-fill-color: transparent;
+                -webkit-text-stroke-color: currentColor;
+                -webkit-text-stroke-width: 1px;
+            }
             p {
-                font-family: "Open Sans", sans-serif;
+                font-family: "Barlow Condensed", sans-serif;
                 line-height: 1.68;
             }
         }
         .title-display {
-            font-family: "Anton", sans-serif;
+            font-family: "Barlow Condensed", sans-serif;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.015em;
             line-height: 1.05;
         }
+        h1.title-display,
+        h2.title-display,
+        h3.title-display,
+        h4.title-display,
+        h5.title-display,
+        h6.title-display {
+            font-family: "Barlow Condensed", sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            line-height: 1;
+        }
         .body-copy {
-            font-family: "Open Sans", sans-serif;
+            font-family: "Barlow Condensed", sans-serif;
             font-weight: 400;
             color: #5F6368;
             line-height: 1.68;
         }
-        .title-outline {
-            color: transparent;
-            -webkit-text-stroke: 1.5px #111111;
-            text-shadow:
-                1px 0 0 #111111,
-                -1px 0 0 #111111,
-                0 1px 0 #111111,
-                0 -1px 0 #111111;
-        }
+        .title-outline,
         .title-outline-light {
-            color: transparent;
-            -webkit-text-stroke: 1.5px #FFFFFF;
-            text-shadow:
-                1px 0 0 #FFFFFF,
-                -1px 0 0 #FFFFFF,
-                0 1px 0 #FFFFFF,
-                0 -1px 0 #FFFFFF;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke-color: currentColor;
+            -webkit-text-stroke-width: 1px;
         }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .staggered-item:nth-child(even) { margin-top: 4rem; }
+        .logoimg{
+            height: 45px;
+        }
+        #default-top-header {
+	padding-top: 30px;
+}
+        #scroll-sticky-menu {
+            padding-top: 30px;
+        }
+        button#menu-toggle-default {
+    margin-right: 22px;
+}
+        .studio-footer {
+            background: #000000;
+            color: #FFFFFF;
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            font-family: "Barlow Condensed", sans-serif;
+        }
+        .studio-footer__inner {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 64px 64px 46px;
+        }
+        .studio-footer__grid {
+            display: grid;
+            grid-template-columns: minmax(320px, 1fr) minmax(320px, 420px) minmax(120px, 180px);
+            gap: 64px;
+            align-items: start;
+        }
+        .studio-footer__left {
+            max-width: 520px;
+        }
+        .studio-footer__brand {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 14px;
+            text-decoration: none;
+            color: #FFFFFF;
+        }
+        .studio-footer__brand-mark {
+            position: relative;
+            width: 30px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+        .studio-footer__brand-mark::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 10px;
+            height: 48px;
+            background: #FFFFFF;
+        }
+        .studio-footer__brand-mark::after {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            width: 20px;
+            height: 9px;
+            background: #F0F0F0;
+        }
+        .studio-footer__brand-mark-mid {
+            position: absolute;
+            left: 10px;
+            top: 17px;
+            width: 15px;
+            height: 8px;
+            background: #D8D8D8;
+        }
+        .studio-footer__brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .studio-footer__logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            color: #FFFFFF;
+        }
+        .studio-footer__tagline {
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.2;
+        }
+        .studio-footer__talk {
+            margin-top: 42px;
+            width: min(258px, 100%);
+            min-height: 68px;
+            border: 1px solid #F0F0F0;
+            background: #EFEFEF;
+            color: #111111;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1;
+            text-decoration: none;
+            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+        }
+        .studio-footer__talk:hover {
+            background: #FFFFFF;
+            color: #000000;
+        }
+        .studio-footer__talk:focus-visible,
+        .studio-footer__nav-link:focus-visible,
+        .studio-footer__meta-link:focus-visible,
+        .studio-footer__social-link:focus-visible {
+            outline: 2px solid #FFFFFF;
+            outline-offset: 3px;
+        }
+        .studio-footer__center {
+            width: min(360px, 100%);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            justify-self: end;
+        }
+        .studio-footer__nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: right;
+        }
+        .studio-footer__nav-link {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: 0.015em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-decoration: none;
+            text-underline-offset: 0.14em;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+        /* .studio-footer__nav-link:hover {
+            color: #DCDCDC;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.86);
+        } */
+        .studio-footer__right {
+            align-self: start;
+        }
+        .studio-footer__meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .studio-footer__meta-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .studio-footer__meta-link:hover {
+            color: #DCDCDC;
+        }
+        .studio-footer__social {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .studio-footer__social-link {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-decoration: none;
+            text-underline-offset: 0.15em;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+        .studio-footer__social-link:hover {
+            color: #DCDCDC;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.86);
+        }
+        @media (max-width: 1200px) {
+            .studio-footer__inner {
+                padding: 56px 36px 38px;
+            }
+            .studio-footer__grid {
+                grid-template-columns: minmax(220px, 1fr) minmax(260px, 360px) minmax(100px, 140px);
+                gap: 40px;
+            }
+            .studio-footer__talk {
+                width: min(232px, 100%);
+                font-size: 28px;
+            }
+            .studio-footer__center {
+                min-height: 270px;
+                width: min(320px, 100%);
+            }
+            .studio-footer__nav-link {
+                font-size: 22px;
+            }
+        }
+        @media (max-width: 768px) {
+            .studio-footer__inner {
+                padding: 50px 22px 34px;
+            }
+            .studio-footer__grid {
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+            .studio-footer__talk {
+                margin-top: 30px;
+                font-size: 26px;
+            }
+            .studio-footer__center {
+                justify-self: start;
+                min-height: 0;
+                width: 100%;
+                align-items: flex-start;
+                gap: 26px;
+            }
+            .studio-footer__nav {
+                text-align: left;
+                gap: 10px;
+            }
+            .studio-footer__nav-link {
+                font-size: 21px;
+            }
+            .studio-footer__right {
+                justify-self: start;
+            }
+            .studio-footer__social {
+                gap: 24px;
+            }
+
+
+
+
+
+        }
+nav .text-primary {
+  color:rgb(82, 141, 218);
+}
+
+
+
+.bg-primary\/10 {
+  background-color: rgba(86, 85, 84, 0.1);
+}
+.tracking-tighter{
+    letter-spacing: normal;
+}
+.border-primary\/20 {
+  border-color: rgba(112, 110, 104, 0.2);
+}
+
+        .studio-footer__left {
+  display: flex;
+  justify-content: left;
+  flex-direction: column;
+}
+
+.whitebg{
+  /* background-color: rgb(229 229 229 / var(--tw-bg-opacity, 1)); */
+  background-color: rgb(255, 255, 255);
+  border: 1px solid black;
+}
+
     </style>
 </head>
 <body class="bg-paper text-ink antialiased selection:bg-primary selection:text-white overflow-x-hidden">
-<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 opacity-100 pointer-events-auto translate-y-0" id="default-top-header">
+<header class="absolute inset-x-0 top-0 z-50 transition-all duration-300 opacity-100 pointer-events-auto translate-y-0 sm:fixed" id="default-top-header">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="h-20 flex items-center justify-between">
 <a class="flex items-center gap-3 text-white" href="#">
-<div class="h-10 w-10 rounded-sm border border-white/30 bg-white/10 flex items-center justify-center backdrop-blur-sm">
-<span class="material-symbols-outlined text-[1.65rem] leading-none">architecture</span>
-</div>
-<div class="leading-tight">
-<p class="text-sm sm:text-base font-extrabold uppercase tracking-[0.18em]">Image Foundry</p>
-<p class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/70">Persuasive CGI</p>
-</div>
+<img class="logoimg" src="https://www.imagefoundry.co.uk/wp-content/themes/blankslate/images/if-logo.svg" alt="" title="">
 </a>
-<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" data-menu-toggle id="menu-toggle-default" type="button">
+<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white transition-colors" data-menu-toggle id="menu-toggle-default" type="button">
 <span class="sr-only">Open menu</span>
 <span class="relative block w-7 h-5">
 <span class="absolute left-0 top-0 h-0.5 w-full bg-current"></span>
@@ -112,11 +384,12 @@
 </div>
 </div>
 </header>
-<header class="fixed right-4 top-4 z-[55] opacity-0 pointer-events-none -translate-y-3 transition-all duration-300 sm:right-8 sm:top-6" id="scroll-sticky-menu">
+<header class="fixed inset-x-0 top-0 z-[55] opacity-0 pointer-events-none -translate-y-3 transition-all duration-300 hidden sm:block" id="scroll-sticky-menu">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-end">
 <div class="w-[82vw] max-w-[300px] sm:max-w-[300px]">
 <div class="h-[62px] bg-black text-white px-5 sm:px-6 shadow-2xl flex items-center justify-between">
 <a class="text-xl sm:text-xl font-extrabold tracking-tight whitespace-nowrap" href="tel:01613021580">0161 302 1580</a>
-<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" data-menu-toggle id="menu-toggle-sticky" type="button">
+<button aria-controls="site-offcanvas" aria-expanded="false" aria-label="Open menu" class="h-11 w-11 flex items-center justify-center text-white  transition-colors" data-menu-toggle id="menu-toggle-sticky" type="button">
 <span class="sr-only">Open menu</span>
 <span class="relative block w-8 h-5">
 <span class="absolute left-0 top-0 h-0.5 w-full bg-current"></span>
@@ -125,26 +398,71 @@
 </span>
 </button>
 </div>
-<a class="mt-3 block h-[62px] bg-[#e5e5e5] text-black px-6 flex items-center text-3xl sm:text-2xl font-extrabold uppercase tracking-tight shadow-xl hover:bg-white transition-colors" href="#contact">CONTACT US</a>
+<a class="mt-3 block h-[62px] whitebg text-black px-6 flex items-center text-3xl sm:text-2xl font-extrabold uppercase tracking-tight shadow-xl hover:bg-white transition-colors" href="#contact">CONTACT US</a>
+</div>
 </div>
 </header>
 <div class="fixed inset-0 z-[60] bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300" id="menu-backdrop"></div>
-<aside aria-hidden="true" class="fixed right-0 top-0 z-[70] h-full w-[84vw] max-w-[420px] translate-x-full bg-black text-white transition-transform duration-300 ease-out" id="site-offcanvas">
-<div class="flex h-full flex-col px-6 py-8 sm:px-8">
-<div class="mb-12 flex justify-end">
-<button aria-label="Close menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors" id="menu-close" type="button">
-<span class="material-symbols-outlined text-4xl">close</span>
+<aside aria-hidden="true" class="fixed right-0 top-0 z-[70] h-full w-[84vw] max-w-[420px] translate-x-full bg-black text-white transition-transform duration-300 ease-out lg:inset-0 lg:w-full lg:max-w-none lg:bg-[#e6e6e6] lg:text-ink" id="site-offcanvas">
+<div class="h-full flex">
+<section class="hidden lg:flex lg:flex-1 lg:flex-col lg:overflow-y-auto lg:px-12 lg:py-10 xl:px-14">
+<h2 class="text-[50px] leading-[0.9] font-extrabold uppercase tracking-tight">Industries</h2>
+<p class="mt-5 text-2xl leading-[1.05] text-ink/90">Explore the industries Image Foundry are transforming.</p>
+<div class="mt-8 grid grid-cols-3 gap-4">
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/interiors/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xInterior-D-featured.jpg.pagespeed.ic.vnACxIs8vC.webp" alt="Interiors">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Interiors</span>
+</a>
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/bathrooms/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xBathroom-option-2-edit.jpg.pagespeed.ic.MOO5xwoCn4.webp" alt="Bathrooms">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Bathrooms</span>
+</a>
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/product/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xproduct-sink-2.jpg.pagespeed.ic.Occn9LuJQk.webp" alt="Products">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Products</span>
+</a>
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/kitchen/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xKitchen-edit.jpg.pagespeed.ic.aN1nRn1vvC.webp" alt="Kitchens">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Kitchens</span>
+</a>
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/bedrooms/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xBedroom-option-1-edited.jpg.pagespeed.ic.88Hjx5u9py.webp" alt="Bedrooms">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Bedrooms</span>
+</a>
+<a class="group relative block overflow-hidden aspect-[1.05/1] bg-zinc-300" href="https://www.imagefoundry.co.uk/industry/property/">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://www.imagefoundry.co.uk/wp-content/uploads/2021/10/xProperty-Menu-CGI-866-x-776.jpg.pagespeed.ic.M4r6k03ePm.webp" alt="Property">
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"></div>
+<span class="absolute left-3 bottom-3 text-white text-[22px] leading-none font-bold uppercase underline underline-offset-4">Property</span>
+</a>
+</div>
+</section>
+<div class="h-full w-full bg-black text-white px-6 py-8 sm:px-8 lg:w-[420px] lg:min-w-[420px] lg:px-10 lg:py-9 flex flex-col">
+<div class="flex justify-end">
+<button aria-label="Close menu" class="h-11 w-11 flex items-center justify-center text-white hover:text-primary transition-colors text-5xl leading-none" id="menu-close" type="button">
+<span aria-hidden="true">&times;</span>
 </button>
 </div>
-<nav aria-label="Offcanvas menu" class="flex flex-1 flex-col gap-3">
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#about">ABOUT</a>
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#services">YOUR INDUSTRY</a>
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#portfolio">CASE STUDIES</a>
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#faq">INSIGHTS</a>
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#process">OUR PROCESS</a>
-<a class="text-2xl sm:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight transition-colors hover:text-primary" data-menu-link href="#contact">CONTACT US</a>
+<nav aria-label="Offcanvas menu" class="mt-10 lg:mt-14 flex flex-col gap-2">
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors hover:text-white/80" data-menu-link href="#about">About</a>
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors text-primary" data-menu-link href="#services">Your Industry</a>
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors hover:text-white/80" data-menu-link href="#portfolio">Case Studies</a>
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors hover:text-white/80" data-menu-link href="#faq">Insights</a>
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors hover:text-white/80" data-menu-link href="#process">Our Process</a>
+<a class="text-2xl sm:text-2xl lg:text-3xl font-extrabold uppercase leading-[0.95] tracking-tight transition-colors hover:text-white/80" data-menu-link href="#contact">Contact Us</a>
 </nav>
-<p class="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">Privacy policy</p>
+<div class="mt-auto pt-10 flex flex-col gap-10">
+<a class="lg:text-[20px] leading-none hover:text-white/80 transition-colors" href="#">Privacy policy</a>
+<div class="flex items-center gap-8 lg:text-[20px] leading-none">
+<a class="hover:text-white/80 transition-colors" href="#">Instagram</a>
+<a class="hover:text-white/80 transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</div>
 </div>
 </aside>
 <main>
@@ -170,7 +488,7 @@
                 </p>
 <div class="flex flex-col sm:flex-row gap-4">
 <button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-lg font-bold transition-all flex items-center justify-center gap-2">
-                        Start Your Quote <span class="material-symbols-outlined">arrow_forward</span>
+                        Start Your Quote 
 </button>
 <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-lg text-lg font-bold transition-all">
                         View Recent Work
@@ -196,7 +514,7 @@
 <section class="py-24 bg-background-light border-y border-ink/15" id="about">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-16">
-<h2 class="text-3xl md:text-4xl font-extrabold mb-4 uppercase tracking-tighter">Bridging the Marketing Gap</h2>
+<h2 class="title-display text-5xl md:text-7xl uppercase tracking-tighter">Bridging the <span class="title-outline">Marketing Gap</span></h2>
 <p class="text-muted max-w-2xl mx-auto">Don't let construction timelines slow down your sales. Our CGI solves the three biggest headaches for property developers.</p>
 </div>
 <div class="grid md:grid-cols-3 gap-8">
@@ -228,7 +546,7 @@
 <h2 class="title-display text-7xl md:text-8xl text-white mb-4 uppercase leading-none tracking-tighter">Exterior<br/><span class="title-outline-light">Renders</span></h2>
 <p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Impactful hero shots of your development, perfect for brochures and hoarding.</p>
 <button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
-                        Explore Exteriors <span class="material-symbols-outlined">arrow_forward</span>
+                        Explore Exteriors 
 </button>
 </div>
 </div>
@@ -244,7 +562,7 @@
 <p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Emotive lighting and meticulous styling to showcase a lifestyle, not just a room.</p>
 <div class="flex justify-end">
 <button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
-                            View Interiors <span class="material-symbols-outlined">arrow_forward</span>
+                            View Interiors 
 </button>
 </div>
 </div>
@@ -260,7 +578,7 @@
 <h2 class="title-display text-7xl md:text-8xl text-white mb-4 uppercase leading-none tracking-tighter">3D<br/><span class="title-outline-light">Floorplans</span></h2>
 <p class="text-xl text-white/85 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Help buyers understand flow and space with dimensionally accurate 3D views.</p>
 <button class="bg-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-white hover:text-primary transition-all">
-                        Visualize Space <span class="material-symbols-outlined">arrow_forward</span>
+                        Visualize Space 
 </button>
 </div>
 </div>
@@ -270,7 +588,7 @@
 <section class="py-24 bg-surface" id="process">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-20">
-<h2 class="text-3xl md:text-4xl font-extrabold mb-4 uppercase tracking-tighter">How We Work</h2>
+<h2 class="title-display text-5xl md:text-7xl uppercase tracking-tighter">How We <span class="title-outline">Work</span></h2>
 <p class="text-muted">A streamlined process designed for time-poor developers.</p>
 </div>
 <div class="grid md:grid-cols-3 gap-12 relative">
@@ -456,41 +774,35 @@
 </div>
 </section>
 </main>
-<footer class="bg-black text-white pt-16 sm:pt-20 pb-6 border-t border-white/15" id="contact">
-<div class="max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-16">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-<div class="lg:col-span-6">
-<a class="inline-flex items-center gap-3 text-white" href="#">
-<div class="bg-white p-1 rounded-sm">
-<span class="material-symbols-outlined text-xl text-black">architecture</span>
-</div>
-<div class="leading-tight">
-<p class="text-base sm:text-lg font-extrabold uppercase tracking-[0.14em]">Image Foundry</p>
-<p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-white/75">Persuasive CGI</p>
-</div>
+<footer class="studio-footer" id="contact">
+<div class="studio-footer__inner">
+<div class="studio-footer__grid">
+<div class="studio-footer__left">
+<a class="studio-footer__brand" href="#" aria-label="Image Foundry home">
+<img class="logoimg" src="https://www.imagefoundry.co.uk/wp-content/themes/blankslate/images/if-logo.svg" alt="" title="">
+</a>
+<a class="studio-footer__talk" href="#contact" aria-label="Start a conversation with Image Foundry">
+<span>Let's talk </span>
 </a>
 </div>
-<div class="lg:col-span-4">
-<nav class="flex flex-col gap-2 sm:gap-3" aria-label="Footer primary">
-<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#about">Who We Are</a>
-<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#faq">Insights</a>
-<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#process">Our Process</a>
-<a class="title-display text-4xl sm:text-5xl leading-[1.02] hover:text-primary transition-colors" href="#contact">Contact Us</a>
+<div class="studio-footer__center">
+<nav class="studio-footer__nav" aria-label="Footer primary">
+<a class="studio-footer__nav-link" href="#about">Who We Are</a>
+<a class="studio-footer__nav-link" href="#faq">Insights</a>
+<a class="studio-footer__nav-link" href="#process">Our Process</a>
+<a class="studio-footer__nav-link" href="#contact">Contact Us</a>
+</nav>
+<nav class="studio-footer__social" aria-label="Footer social">
+<a class="studio-footer__social-link" href="#">Instagram</a>
+<a class="studio-footer__social-link" href="#">LinkedIn</a>
 </nav>
 </div>
-<div class="lg:col-span-2 lg:justify-self-end">
-<nav class="flex flex-col gap-2 text-3xl sm:text-4xl title-display leading-[1.04]" aria-label="Footer legal">
-<a class="hover:text-primary transition-colors" href="#">Privacy</a>
-<a class="hover:text-primary transition-colors" href="#">Cookies</a>
+<div class="studio-footer__right">
+<nav class="studio-footer__meta" aria-label="Footer legal">
+<a class="studio-footer__meta-link" href="#">Privacy</a>
+<a class="studio-footer__meta-link" href="#">Cookies</a>
 </nav>
 </div>
-</div>
-<div class="mt-16 sm:mt-20 border-t border-white/20 pt-7 sm:pt-9 flex flex-col sm:flex-row gap-6 sm:gap-10 sm:items-center sm:justify-between">
-<div class="flex items-center gap-8 sm:gap-12 text-2xl sm:text-4xl title-display leading-none">
-<a class="hover:text-primary transition-colors" href="#">Instagram</a>
-<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
-</div>
-<a class="title-display text-2xl sm:text-4xl leading-none hover:text-primary transition-colors" href="#" lang="en">En</a>
 </div>
 </div>
 </footer>
@@ -529,7 +841,14 @@
                 scrollStickyMenu.classList.add("opacity-0", "pointer-events-none", "-translate-y-3");
             };
 
+            const isDesktopViewport = () => window.innerWidth >= 640;
+
             const syncStickyMenuVisibility = () => {
+                if (!isDesktopViewport()) {
+                    showDefaultHeader();
+                    hideStickyMenu();
+                    return;
+                }
                 if (window.scrollY > 80) {
                     hideDefaultHeader();
                     showStickyMenu();
@@ -585,7 +904,7 @@
                     return;
                 }
                 closeMenu();
-                const focusTarget = window.scrollY > 80 ? document.getElementById("menu-toggle-sticky") : document.getElementById("menu-toggle-default");
+                const focusTarget = isDesktopViewport() && window.scrollY > 80 ? document.getElementById("menu-toggle-sticky") : document.getElementById("menu-toggle-default");
                 if (focusTarget) {
                     focusTarget.focus();
                 }
